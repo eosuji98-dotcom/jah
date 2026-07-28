@@ -72,11 +72,11 @@ export default function CurrentlyReading() {
   }
 
   return (
-    <div className="scanline" style={{ background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px' }}>
-      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '12px' }}>// CURRENTLY READING</div>
+    <div className="scanline" style={{ background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px' }}>
+      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '12px' }}>// CURRENTLY READING</div>
 
       {loading ? (
-        <div style={{ color: 'rgba(255,184,48,0.4)', fontSize: '12px', letterSpacing: '2px' }}>// LOADING...</div>
+        <div style={{ color: 'rgba(26,38,53,0.35)', fontSize: '12px', letterSpacing: '2px' }}>// LOADING...</div>
       ) : currentBook ? (
         <div>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', marginBottom: '12px' }}>
@@ -86,17 +86,17 @@ export default function CurrentlyReading() {
                 alt={currentBook.title}
                 width={60}
                 height={90}
-                style={{ objectFit: 'cover', border: '1px solid rgba(255,152,32,0.25)' }}
+                style={{ objectFit: 'cover', border: '1px solid rgba(26,38,53,0.15)' }}
               />
             ) : (
-              <div style={{ width: '60px', height: '90px', background: 'rgba(255,152,32,0.08)', border: '1px solid rgba(255,152,32,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>📚</div>
+              <div style={{ width: '60px', height: '90px', background: 'rgba(26,38,53,0.06)', border: '1px solid rgba(26,38,53,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>📚</div>
             )}
             <div>
-              <div style={{ fontSize: '13px', color: '#ffb830', marginBottom: '4px', letterSpacing: '1px' }}>{currentBook.title}</div>
-              <div style={{ fontSize: '11px', color: 'rgba(255,184,48,0.5)', marginBottom: '8px' }}>{currentBook.author}</div>
+              <div style={{ fontSize: '13px', color: '#1a2635', marginBottom: '4px', letterSpacing: '1px' }}>{currentBook.title}</div>
+              <div style={{ fontSize: '11px', color: 'rgba(26,38,53,0.45)', marginBottom: '8px' }}>{currentBook.author}</div>
               <button
                 onClick={() => markFinished(currentBook.id)}
-                style={{ background: 'rgba(136,255,136,0.1)', border: '1px solid rgba(136,255,136,0.3)', color: '#88ff88', padding: '4px 10px', fontSize: '10px', letterSpacing: '1px' }}
+                style={{ background: 'rgba(21,128,61,0.1)', border: '1px solid rgba(21,128,61,0.3)', color: '#15803d', padding: '4px 10px', fontSize: '10px', letterSpacing: '1px' }}
               >
                 FINISHED
               </button>
@@ -104,17 +104,17 @@ export default function CurrentlyReading() {
           </div>
           <button
             onClick={() => setShowSearch(!showSearch)}
-            style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.5)', padding: '4px 10px', fontSize: '10px', letterSpacing: '1px', width: '100%' }}
+            style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.45)', padding: '4px 10px', fontSize: '10px', letterSpacing: '1px', width: '100%' }}
           >
             CHANGE BOOK
           </button>
         </div>
       ) : (
         <div>
-          <div style={{ color: 'rgba(255,184,48,0.3)', fontSize: '12px', marginBottom: '12px', letterSpacing: '1px' }}>// no book set</div>
+          <div style={{ color: 'rgba(26,38,53,0.3)', fontSize: '12px', marginBottom: '12px', letterSpacing: '1px' }}>// no book set</div>
           <button
             onClick={() => setShowSearch(true)}
-            style={{ background: 'rgba(255,184,48,0.08)', border: '1px solid rgba(255,152,32,0.25)', color: '#ffb830', padding: '6px 14px', fontSize: '11px', letterSpacing: '1px' }}
+            style={{ background: 'rgba(29,78,216,0.08)', border: '1px solid rgba(26,38,53,0.2)', color: '#1a2635', padding: '6px 14px', fontSize: '11px', letterSpacing: '1px' }}
           >
             + ADD BOOK
           </button>
@@ -133,26 +133,26 @@ export default function CurrentlyReading() {
             />
             <button
               onClick={searchBooks}
-              style={{ background: 'rgba(255,184,48,0.1)', border: '1px solid rgba(255,152,32,0.25)', color: '#ffb830', padding: '6px 12px', fontSize: '11px' }}
+              style={{ background: 'rgba(29,78,216,0.1)', border: '1px solid rgba(26,38,53,0.2)', color: '#1a2635', padding: '6px 12px', fontSize: '11px' }}
             >
               SEARCH
             </button>
             <button
               onClick={() => { setShowSearch(false); setSearchResults([]); }}
-              style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.5)', padding: '6px 8px', fontSize: '11px' }}
+              style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.45)', padding: '6px 8px', fontSize: '11px' }}
             >
               ×
             </button>
           </div>
-          {searchLoading && <div style={{ color: 'rgba(255,184,48,0.4)', fontSize: '11px' }}>searching...</div>}
+          {searchLoading && <div style={{ color: 'rgba(26,38,53,0.4)', fontSize: '11px' }}>searching...</div>}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', maxHeight: '200px', overflowY: 'auto' }}>
             {searchResults.map(r => (
               <div
                 key={r.key}
                 onClick={() => addBook(r)}
-                style={{ display: 'flex', gap: '8px', padding: '6px', cursor: 'pointer', border: '1px solid rgba(255,152,32,0.15)', alignItems: 'center' }}
-                onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.5)')}
-                onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.15)')}
+                style={{ display: 'flex', gap: '8px', padding: '6px', cursor: 'pointer', border: '1px solid rgba(26,38,53,0.12)', alignItems: 'center' }}
+                onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.35)')}
+                onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.12)')}
               >
                 {r.cover_i ? (
                   <Image
@@ -163,11 +163,11 @@ export default function CurrentlyReading() {
                     style={{ objectFit: 'cover' }}
                   />
                 ) : (
-                  <div style={{ width: '30px', height: '44px', background: 'rgba(255,152,32,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px' }}>📚</div>
+                  <div style={{ width: '30px', height: '44px', background: 'rgba(26,38,53,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px' }}>📚</div>
                 )}
                 <div>
-                  <div style={{ fontSize: '12px', color: '#ffb830' }}>{r.title}</div>
-                  <div style={{ fontSize: '10px', color: 'rgba(255,184,48,0.5)' }}>{r.author_name?.[0] || 'Unknown'}</div>
+                  <div style={{ fontSize: '12px', color: '#1a2635' }}>{r.title}</div>
+                  <div style={{ fontSize: '10px', color: 'rgba(26,38,53,0.45)' }}>{r.author_name?.[0] || 'Unknown'}</div>
                 </div>
               </div>
             ))}

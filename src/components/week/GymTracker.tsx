@@ -46,14 +46,14 @@ export default function GymTracker({ weekKey }: Props) {
   const count = sessions.length;
 
   return (
-    <div className="scanline" style={{ background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px' }}>
-      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '8px' }}>// GYM</div>
-      <div style={{ fontSize: '11px', color: 'rgba(255,184,48,0.4)', marginBottom: '12px', letterSpacing: '1px' }}>
+    <div className="scanline" style={{ background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px' }}>
+      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '8px' }}>// GYM</div>
+      <div style={{ fontSize: '11px', color: 'rgba(26,38,53,0.4)', marginBottom: '12px', letterSpacing: '1px' }}>
         {count} / 7 sessions this week
       </div>
 
       {loading ? (
-        <div style={{ color: 'rgba(255,184,48,0.4)', fontSize: '12px', letterSpacing: '2px' }}>// LOADING...</div>
+        <div style={{ color: 'rgba(26,38,53,0.35)', fontSize: '12px', letterSpacing: '2px' }}>// LOADING...</div>
       ) : (
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
           {days.map(({ name, date, dayNum }) => {
@@ -68,16 +68,16 @@ export default function GymTracker({ weekKey }: Props) {
                   padding: '8px 4px',
                   textAlign: 'center',
                   cursor: 'pointer',
-                  background: active ? 'rgba(255,184,48,0.2)' : 'transparent',
-                  border: active ? '1px solid #ffb830' : '1px solid rgba(255,152,32,0.25)',
-                  boxShadow: active ? '0 0 8px rgba(255,184,48,0.3)' : 'none',
+                  background: active ? 'rgba(29,78,216,0.15)' : 'transparent',
+                  border: active ? '1px solid #1d4ed8' : '1px solid rgba(26,38,53,0.2)',
+                  boxShadow: active ? '0 0 8px rgba(29,78,216,0.2)' : 'none',
                   transition: 'all 0.15s',
                 }}
-                onMouseEnter={(e) => !active && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,152,32,0.6)')}
-                onMouseLeave={(e) => !active && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,152,32,0.25)')}
+                onMouseEnter={(e) => !active && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(26,38,53,0.4)')}
+                onMouseLeave={(e) => !active && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(26,38,53,0.2)')}
               >
-                <div style={{ fontSize: '9px', letterSpacing: '1px', color: active ? '#ffcc44' : 'rgba(255,184,48,0.4)', marginBottom: '4px' }}>{name}</div>
-                <div style={{ fontSize: '14px', color: active ? '#ffcc44' : 'rgba(255,184,48,0.5)', fontWeight: active ? 'bold' : 'normal' }}>{dayNum}</div>
+                <div style={{ fontSize: '9px', letterSpacing: '1px', color: active ? '#1d4ed8' : 'rgba(26,38,53,0.4)', marginBottom: '4px' }}>{name}</div>
+                <div style={{ fontSize: '14px', color: active ? '#1d4ed8' : 'rgba(26,38,53,0.5)', fontWeight: active ? 'bold' : 'normal' }}>{dayNum}</div>
               </div>
             );
           })}

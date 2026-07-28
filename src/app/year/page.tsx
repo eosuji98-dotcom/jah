@@ -18,20 +18,20 @@ function YearPageInner() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
         <button
           onClick={() => nav(-1)}
-          style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.6)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
-          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.6)')}
-          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.25)')}
+          style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.55)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
+          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.45)')}
+          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.2)')}
         >
           ← PREV
         </button>
         <div style={{ flex: 1, textAlign: 'center' }}>
-          <span style={{ fontSize: '20px', color: '#ffb830', letterSpacing: '6px' }}>{year}</span>
+          <span style={{ fontSize: '20px', color: '#1a2635', letterSpacing: '6px' }}>{year}</span>
         </div>
         <button
           onClick={() => nav(1)}
-          style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.6)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
-          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.6)')}
-          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.25)')}
+          style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.55)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
+          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.45)')}
+          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.2)')}
         >
           NEXT →
         </button>
@@ -43,7 +43,7 @@ function YearPageInner() {
 
 export default function YearPage() {
   return (
-    <Suspense fallback={<div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>// LOADING...</div>}>
+    <Suspense fallback={<div style={{ color: 'rgba(26,38,53,0.35)', letterSpacing: '2px' }}>// LOADING...</div>}>
       <YearPageInner />
     </Suspense>
   );

@@ -60,18 +60,18 @@ export default function YearView({ year }: Props) {
     await fetch(`/api/yearly?id=${id}`, { method: 'DELETE' });
   }
 
-  const cardStyle = { background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px', marginBottom: '16px' };
-  const labelStyle = { letterSpacing: '3px', fontSize: '10px', color: 'rgba(255,184,48,0.5)', display: 'block', marginBottom: '6px' };
+  const cardStyle = { background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px', marginBottom: '16px' };
+  const labelStyle = { letterSpacing: '3px', fontSize: '10px', color: 'rgba(26,38,53,0.45)', display: 'block', marginBottom: '6px' };
   const textareaStyle = { width: '100%', minHeight: '100px', padding: '10px', fontSize: '13px', resize: 'vertical' as const, lineHeight: '1.6', marginBottom: '16px' };
-  const btnStyle = { background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.6)', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px', cursor: 'pointer' };
+  const btnStyle = { background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.55)', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px', cursor: 'pointer' };
 
-  if (loading) return <div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>// LOADING...</div>;
+  if (loading) return <div style={{ color: 'rgba(26,38,53,0.35)', letterSpacing: '2px' }}>// LOADING...</div>;
 
   return (
     <div>
       {/* Reflections */}
       <div style={cardStyle} className="scanline">
-        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '16px' }}>// {year} — YEAR IN REVIEW</div>
+        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '16px' }}>// {year} — YEAR IN REVIEW</div>
 
         <label style={labelStyle}>VISION — what do I want this year to look like?</label>
         <textarea
@@ -112,20 +112,20 @@ export default function YearView({ year }: Props) {
 
       {/* Yearly Goals */}
       <div style={cardStyle} className="scanline">
-        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '16px' }}>// {year} GOALS</div>
+        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '16px' }}>// {year} GOALS</div>
 
         {CATEGORIES.map(cat => {
           const catGoals = goals.filter(g => g.category === cat);
           const completed = catGoals.filter(g => g.completed).length;
           const pct = catGoals.length > 0 ? Math.round((completed / catGoals.length) * 100) : 0;
           return (
-            <div key={cat} style={{ marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,152,32,0.1)' }}>
+            <div key={cat} style={{ marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid rgba(26,38,53,0.08)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <div style={{ fontSize: '11px', color: '#ffb830', letterSpacing: '2px' }}>{cat.toUpperCase()}</div>
+                <div style={{ fontSize: '11px', color: '#1a2635', letterSpacing: '2px' }}>{cat.toUpperCase()}</div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', color: 'rgba(255,184,48,0.4)' }}>{completed}/{catGoals.length}</span>
-                  <div style={{ width: '60px', height: '3px', background: 'rgba(255,152,32,0.15)' }}>
-                    <div style={{ height: '100%', width: `${pct}%`, background: '#ffb830' }} />
+                  <span style={{ fontSize: '10px', color: 'rgba(26,38,53,0.4)' }}>{completed}/{catGoals.length}</span>
+                  <div style={{ width: '60px', height: '3px', background: 'rgba(26,38,53,0.1)' }}>
+                    <div style={{ height: '100%', width: `${pct}%`, background: '#1d4ed8' }} />
                   </div>
                 </div>
               </div>
@@ -134,12 +134,12 @@ export default function YearView({ year }: Props) {
                 <div key={g.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0' }}>
                   <div
                     onClick={() => toggleGoal(g.id, !g.completed)}
-                    style={{ width: '12px', height: '12px', border: g.completed ? '1px solid #88ff88' : '1px solid rgba(255,152,32,0.4)', background: g.completed ? '#88ff88' : 'transparent', cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', color: '#000' }}
+                    style={{ width: '12px', height: '12px', border: g.completed ? '1px solid #15803d' : '1px solid rgba(26,38,53,0.35)', background: g.completed ? '#15803d' : 'transparent', cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', color: '#fff' }}
                   >
                     {g.completed ? '✓' : ''}
                   </div>
-                  <span style={{ flex: 1, fontSize: '12px', color: g.completed ? 'rgba(255,184,48,0.3)' : '#ffb830', textDecoration: g.completed ? 'line-through' : 'none' }}>{g.text}</span>
-                  <button onClick={() => deleteGoal(g.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,152,32,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
+                  <span style={{ flex: 1, fontSize: '12px', color: g.completed ? 'rgba(26,38,53,0.3)' : '#1a2635', textDecoration: g.completed ? 'line-through' : 'none' }}>{g.text}</span>
+                  <button onClick={() => deleteGoal(g.id)} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
                 </div>
               ))}
 

@@ -13,8 +13,8 @@ export default function FinanceSection() {
   const [editingAmount, setEditingAmount] = useState('');
   const [showAddCard, setShowAddCard] = useState(false);
   const [showAddSaving, setShowAddSaving] = useState(false);
-  const [newCard, setNewCard] = useState({ name: '', balance: '', originalBalance: '', creditLimit: '', color: '#ffb830' });
-  const [newSaving, setNewSaving] = useState({ name: '', currentAmount: '', goalAmount: '', color: '#88ff88' });
+  const [newCard, setNewCard] = useState({ name: '', balance: '', originalBalance: '', creditLimit: '', color: '#1d4ed8' });
+  const [newSaving, setNewSaving] = useState({ name: '', currentAmount: '', goalAmount: '', color: '#15803d' });
 
   useEffect(() => {
     fetch('/api/finance')
@@ -67,7 +67,7 @@ export default function FinanceSection() {
     });
     const card = await res.json();
     setCards(prev => [...prev, card]);
-    setNewCard({ name: '', balance: '', originalBalance: '', creditLimit: '', color: '#ffb830' });
+    setNewCard({ name: '', balance: '', originalBalance: '', creditLimit: '', color: '#1d4ed8' });
     setShowAddCard(false);
   }
 
@@ -79,25 +79,25 @@ export default function FinanceSection() {
     });
     const saving = await res.json();
     setSavings(prev => [...prev, saving]);
-    setNewSaving({ name: '', currentAmount: '', goalAmount: '', color: '#88ff88' });
+    setNewSaving({ name: '', currentAmount: '', goalAmount: '', color: '#15803d' });
     setShowAddSaving(false);
   }
 
   const totalDebt = cards.reduce((s, c) => s + parseFloat(c.balance || '0'), 0);
 
-  const cardStyle = { background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '12px', marginBottom: '8px' };
+  const cardStyle = { background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '12px', marginBottom: '8px' };
   const inputStyle = { padding: '4px 8px', fontSize: '12px', width: '100%', marginBottom: '4px' };
-  const btnStyle = { background: 'rgba(255,184,48,0.08)', border: '1px solid rgba(255,152,32,0.25)', color: '#ffb830', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px', cursor: 'pointer' };
+  const btnStyle = { background: 'rgba(29,78,216,0.08)', border: '1px solid rgba(26,38,53,0.2)', color: '#1a2635', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px', cursor: 'pointer' };
 
-  if (loading) return <div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>// LOADING...</div>;
+  if (loading) return <div style={{ color: 'rgba(26,38,53,0.35)', letterSpacing: '2px' }}>// LOADING...</div>;
 
   return (
     <div>
-      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '16px' }}>// FINANCE</div>
+      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '16px' }}>// FINANCE</div>
 
       {/* Credit Cards */}
       <div style={{ marginBottom: '24px' }}>
-        <div style={{ fontSize: '10px', letterSpacing: '2px', color: 'rgba(255,184,48,0.4)', marginBottom: '10px' }}>CREDIT CARDS</div>
+        <div style={{ fontSize: '10px', letterSpacing: '2px', color: 'rgba(26,38,53,0.4)', marginBottom: '10px' }}>CREDIT CARDS</div>
         {cards.map(card => {
           const balance = parseFloat(card.balance || '0');
           const limit = parseFloat(card.creditLimit || '0');
@@ -107,7 +107,7 @@ export default function FinanceSection() {
           return (
             <div key={card.id} style={cardStyle}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', color: card.color || '#ffb830', letterSpacing: '1px' }}>{card.name}</span>
+                <span style={{ fontSize: '12px', color: card.color || '#1a2635', letterSpacing: '1px' }}>{card.name}</span>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   {editingCard === card.id ? (
                     <>
@@ -119,34 +119,34 @@ export default function FinanceSection() {
                         autoFocus
                       />
                       <button onClick={() => updateCardBalance(card.id, editingBalance)} style={{ ...btnStyle, padding: '2px 8px', fontSize: '10px' }}>SAVE</button>
-                      <button onClick={() => setEditingCard(null)} style={{ background: 'none', border: 'none', color: 'rgba(255,184,48,0.4)', fontSize: '12px' }}>×</button>
+                      <button onClick={() => setEditingCard(null)} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.4)', fontSize: '12px' }}>×</button>
                     </>
                   ) : (
                     <>
                       <span
                         onClick={() => { setEditingCard(card.id); setEditingBalance(card.balance); }}
-                        style={{ fontSize: '14px', color: '#ffb830', cursor: 'pointer', borderBottom: '1px dashed rgba(255,152,32,0.3)' }}
+                        style={{ fontSize: '14px', color: '#1a2635', cursor: 'pointer', borderBottom: '1px dashed rgba(26,38,53,0.25)' }}
                       >
                         ${balance.toFixed(2)}
                       </span>
-                      <button onClick={() => deleteCard(card.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,100,68,0.4)', fontSize: '12px', cursor: 'pointer' }}>×</button>
+                      <button onClick={() => deleteCard(card.id)} style={{ background: 'none', border: 'none', color: 'rgba(185,28,28,0.4)', fontSize: '12px', cursor: 'pointer' }}>×</button>
                     </>
                   )}
                 </div>
               </div>
               {limit > 0 && (
                 <div>
-                  <div style={{ fontSize: '9px', color: 'rgba(255,184,48,0.3)', marginBottom: '3px' }}>{usagePct.toFixed(0)}% of ${limit.toFixed(0)} limit</div>
-                  <div style={{ height: '3px', background: 'rgba(255,152,32,0.15)' }}>
-                    <div style={{ height: '100%', width: `${usagePct}%`, background: usagePct > 70 ? '#ff6644' : card.color || '#ffb830', transition: 'width 0.3s' }} />
+                  <div style={{ fontSize: '9px', color: 'rgba(26,38,53,0.3)', marginBottom: '3px' }}>{usagePct.toFixed(0)}% of ${limit.toFixed(0)} limit</div>
+                  <div style={{ height: '3px', background: 'rgba(26,38,53,0.1)' }}>
+                    <div style={{ height: '100%', width: `${usagePct}%`, background: usagePct > 70 ? '#b91c1c' : card.color || '#1d4ed8', transition: 'width 0.3s' }} />
                   </div>
                 </div>
               )}
               {original > 0 && (
                 <div style={{ marginTop: '4px' }}>
-                  <div style={{ fontSize: '9px', color: 'rgba(255,184,48,0.3)', marginBottom: '3px' }}>{paidPct.toFixed(0)}% paid off (from ${original.toFixed(0)})</div>
-                  <div style={{ height: '2px', background: 'rgba(255,152,32,0.1)' }}>
-                    <div style={{ height: '100%', width: `${paidPct}%`, background: '#88ff88', transition: 'width 0.3s' }} />
+                  <div style={{ fontSize: '9px', color: 'rgba(26,38,53,0.3)', marginBottom: '3px' }}>{paidPct.toFixed(0)}% paid off (from ${original.toFixed(0)})</div>
+                  <div style={{ height: '2px', background: 'rgba(26,38,53,0.08)' }}>
+                    <div style={{ height: '100%', width: `${paidPct}%`, background: '#15803d', transition: 'width 0.3s' }} />
                   </div>
                 </div>
               )}
@@ -162,22 +162,22 @@ export default function FinanceSection() {
             <input style={inputStyle} placeholder="Credit limit" type="number" value={newCard.creditLimit} onChange={e => setNewCard(f => ({ ...f, creditLimit: e.target.value }))} />
             <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
               <button onClick={addCard} style={btnStyle}>ADD</button>
-              <button onClick={() => setShowAddCard(false)} style={{ ...btnStyle, color: 'rgba(255,184,48,0.4)' }}>CANCEL</button>
+              <button onClick={() => setShowAddCard(false)} style={{ ...btnStyle, color: 'rgba(26,38,53,0.4)' }}>CANCEL</button>
             </div>
           </div>
         ) : (
           <button onClick={() => setShowAddCard(true)} style={{ ...btnStyle, width: '100%', fontSize: '11px', letterSpacing: '2px' }}>+ ADD CARD</button>
         )}
 
-        <div style={{ marginTop: '12px', padding: '8px', border: '1px solid rgba(255,100,68,0.2)', background: 'rgba(255,100,68,0.05)' }}>
-          <span style={{ fontSize: '10px', color: 'rgba(255,184,48,0.5)', letterSpacing: '2px' }}>TOTAL DEBT: </span>
-          <span style={{ fontSize: '16px', color: '#ff6644', letterSpacing: '2px' }}>${totalDebt.toFixed(2)}</span>
+        <div style={{ marginTop: '12px', padding: '8px', border: '1px solid rgba(185,28,28,0.2)', background: 'rgba(185,28,28,0.04)' }}>
+          <span style={{ fontSize: '10px', color: 'rgba(26,38,53,0.45)', letterSpacing: '2px' }}>TOTAL DEBT: </span>
+          <span style={{ fontSize: '16px', color: '#b91c1c', letterSpacing: '2px' }}>${totalDebt.toFixed(2)}</span>
         </div>
       </div>
 
       {/* Savings Goals */}
       <div>
-        <div style={{ fontSize: '10px', letterSpacing: '2px', color: 'rgba(255,184,48,0.4)', marginBottom: '10px' }}>SAVINGS GOALS</div>
+        <div style={{ fontSize: '10px', letterSpacing: '2px', color: 'rgba(26,38,53,0.4)', marginBottom: '10px' }}>SAVINGS GOALS</div>
         {savings.map(goal => {
           const current = parseFloat(goal.currentAmount || '0');
           const target = parseFloat(goal.goalAmount || '0');
@@ -185,7 +185,7 @@ export default function FinanceSection() {
           return (
             <div key={goal.id} style={cardStyle}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', color: goal.color || '#88ff88', letterSpacing: '1px' }}>{goal.name}</span>
+                <span style={{ fontSize: '12px', color: goal.color || '#15803d', letterSpacing: '1px' }}>{goal.name}</span>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   {editingSaving === goal.id ? (
                     <>
@@ -197,25 +197,25 @@ export default function FinanceSection() {
                         autoFocus
                       />
                       <button onClick={() => updateSavingAmount(goal.id, editingAmount)} style={{ ...btnStyle, padding: '2px 8px', fontSize: '10px' }}>SAVE</button>
-                      <button onClick={() => setEditingSaving(null)} style={{ background: 'none', border: 'none', color: 'rgba(255,184,48,0.4)', fontSize: '12px' }}>×</button>
+                      <button onClick={() => setEditingSaving(null)} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.4)', fontSize: '12px' }}>×</button>
                     </>
                   ) : (
                     <>
                       <span
                         onClick={() => { setEditingSaving(goal.id); setEditingAmount(goal.currentAmount); }}
-                        style={{ fontSize: '14px', color: goal.color || '#88ff88', cursor: 'pointer', borderBottom: '1px dashed rgba(255,152,32,0.3)' }}
+                        style={{ fontSize: '14px', color: goal.color || '#15803d', cursor: 'pointer', borderBottom: '1px dashed rgba(26,38,53,0.25)' }}
                       >
                         ${current.toFixed(2)}
                       </span>
-                      <span style={{ fontSize: '11px', color: 'rgba(255,184,48,0.4)' }}>/ ${parseFloat(goal.goalAmount || '0').toFixed(0)}</span>
-                      <button onClick={() => deleteSaving(goal.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,100,68,0.4)', fontSize: '12px', cursor: 'pointer' }}>×</button>
+                      <span style={{ fontSize: '11px', color: 'rgba(26,38,53,0.4)' }}>/ ${parseFloat(goal.goalAmount || '0').toFixed(0)}</span>
+                      <button onClick={() => deleteSaving(goal.id)} style={{ background: 'none', border: 'none', color: 'rgba(185,28,28,0.4)', fontSize: '12px', cursor: 'pointer' }}>×</button>
                     </>
                   )}
                 </div>
               </div>
-              <div style={{ fontSize: '9px', color: 'rgba(255,184,48,0.3)', marginBottom: '3px' }}>{pct.toFixed(0)}% saved</div>
-              <div style={{ height: '3px', background: 'rgba(255,152,32,0.15)' }}>
-                <div style={{ height: '100%', width: `${pct}%`, background: goal.color || '#88ff88', transition: 'width 0.3s' }} />
+              <div style={{ fontSize: '9px', color: 'rgba(26,38,53,0.3)', marginBottom: '3px' }}>{pct.toFixed(0)}% saved</div>
+              <div style={{ height: '3px', background: 'rgba(26,38,53,0.1)' }}>
+                <div style={{ height: '100%', width: `${pct}%`, background: goal.color || '#15803d', transition: 'width 0.3s' }} />
               </div>
             </div>
           );
@@ -228,7 +228,7 @@ export default function FinanceSection() {
             <input style={inputStyle} placeholder="Target amount" type="number" value={newSaving.goalAmount} onChange={e => setNewSaving(f => ({ ...f, goalAmount: e.target.value }))} />
             <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
               <button onClick={addSaving} style={btnStyle}>ADD</button>
-              <button onClick={() => setShowAddSaving(false)} style={{ ...btnStyle, color: 'rgba(255,184,48,0.4)' }}>CANCEL</button>
+              <button onClick={() => setShowAddSaving(false)} style={{ ...btnStyle, color: 'rgba(26,38,53,0.4)' }}>CANCEL</button>
             </div>
           </div>
         ) : (

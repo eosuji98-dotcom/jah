@@ -63,13 +63,13 @@ export default function HabitTracker({ weekKey }: Props) {
   const totalCompleted = habits.reduce((s, h) => s + days.filter(d => isLogged(h.id, d.date)).length, 0);
   const score = totalGoal > 0 ? Math.round((totalCompleted / totalGoal) * 100) : 0;
 
-  if (loading) return <div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px', padding: '16px' }}>// LOADING...</div>;
+  if (loading) return <div style={{ color: 'rgba(26,38,53,0.35)', letterSpacing: '2px', padding: '16px' }}>// LOADING...</div>;
 
   function renderSection(sectionHabits: Habit[], label: string) {
     if (sectionHabits.length === 0) return null;
     return (
       <div style={{ marginBottom: '24px' }}>
-        <div style={{ letterSpacing: '3px', fontSize: '10px', color: 'rgba(255,184,48,0.4)', marginBottom: '8px', paddingBottom: '4px', borderBottom: '1px solid rgba(255,152,32,0.1)' }}>
+        <div style={{ letterSpacing: '3px', fontSize: '10px', color: 'rgba(26,38,53,0.4)', marginBottom: '8px', paddingBottom: '4px', borderBottom: '1px solid rgba(26,38,53,0.1)' }}>
           {label}
         </div>
 
@@ -77,7 +77,7 @@ export default function HabitTracker({ weekKey }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: '180px repeat(7, 1fr) 40px', gap: '4px', marginBottom: '4px' }}>
           <div />
           {days.map(d => (
-            <div key={d.date} style={{ textAlign: 'center', fontSize: '9px', color: 'rgba(255,184,48,0.4)', letterSpacing: '1px' }}>
+            <div key={d.date} style={{ textAlign: 'center', fontSize: '9px', color: 'rgba(26,38,53,0.4)', letterSpacing: '1px' }}>
               <div>{d.name}</div>
               <div>{d.dayNum}</div>
             </div>
@@ -92,8 +92,8 @@ export default function HabitTracker({ weekKey }: Props) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', overflow: 'hidden' }}>
                 <span style={{ fontSize: '16px' }}>{habit.icon}</span>
                 <div>
-                  <div style={{ fontSize: '11px', color: '#ffb830', letterSpacing: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{habit.label}</div>
-                  {habit.sublabel && <div style={{ fontSize: '9px', color: 'rgba(255,184,48,0.4)' }}>{habit.sublabel}</div>}
+                  <div style={{ fontSize: '11px', color: '#1a2635', letterSpacing: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{habit.label}</div>
+                  {habit.sublabel && <div style={{ fontSize: '9px', color: 'rgba(26,38,53,0.4)' }}>{habit.sublabel}</div>}
                 </div>
               </div>
               {days.map(d => {
@@ -104,8 +104,8 @@ export default function HabitTracker({ weekKey }: Props) {
                     onClick={() => toggleLog(habit.id, d.date)}
                     style={{
                       height: '32px',
-                      background: logged ? habit.bg || 'rgba(255,184,48,0.2)' : 'transparent',
-                      border: logged ? `1px solid ${habit.borderColor || '#ffb830'}` : '1px solid rgba(255,152,32,0.2)',
+                      background: logged ? habit.bg || 'rgba(29,78,216,0.15)' : 'transparent',
+                      border: logged ? `1px solid ${habit.borderColor || '#1d4ed8'}` : '1px solid rgba(26,38,53,0.15)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -114,14 +114,14 @@ export default function HabitTracker({ weekKey }: Props) {
                       boxShadow: logged ? `0 0 6px ${habit.color}40` : 'none',
                       transition: 'all 0.1s',
                     }}
-                    onMouseEnter={(e) => !logged && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,152,32,0.5)')}
-                    onMouseLeave={(e) => !logged && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,152,32,0.2)')}
+                    onMouseEnter={(e) => !logged && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(26,38,53,0.35)')}
+                    onMouseLeave={(e) => !logged && ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(26,38,53,0.15)')}
                   >
                     {logged && <span style={{ color: habit.color }}>✓</span>}
                   </div>
                 );
               })}
-              <div style={{ textAlign: 'center', fontSize: '10px', color: count >= habit.goal ? '#88ff88' : 'rgba(255,184,48,0.4)' }}>
+              <div style={{ textAlign: 'center', fontSize: '10px', color: count >= habit.goal ? '#15803d' : 'rgba(26,38,53,0.4)' }}>
                 {count}/{habit.goal}
               </div>
             </div>
@@ -135,18 +135,18 @@ export default function HabitTracker({ weekKey }: Props) {
     <div>
       {/* Score */}
       <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-        <div style={{ fontSize: '48px', color: score >= 80 ? '#88ff88' : score >= 50 ? '#ffb830' : '#ff6644', letterSpacing: '4px', fontWeight: 'bold' }}>
+        <div style={{ fontSize: '48px', color: score >= 80 ? '#15803d' : score >= 50 ? '#c45c00' : '#b91c1c', letterSpacing: '4px', fontWeight: 'bold' }}>
           {score}%
         </div>
-        <div style={{ fontSize: '11px', color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>HABIT SCORE</div>
+        <div style={{ fontSize: '11px', color: 'rgba(26,38,53,0.4)', letterSpacing: '2px' }}>HABIT SCORE</div>
       </div>
 
-      <div className="scanline" style={{ background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px', overflowX: 'auto' }}>
+      <div className="scanline" style={{ background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px', overflowX: 'auto' }}>
         {renderSection(dailyHabits, 'DAILY')}
         {renderSection(devotionalHabits, 'DEVOTIONAL')}
 
         {habits.length === 0 && (
-          <div style={{ color: 'rgba(255,184,48,0.3)', textAlign: 'center', padding: '32px', letterSpacing: '2px' }}>
+          <div style={{ color: 'rgba(26,38,53,0.3)', textAlign: 'center', padding: '32px', letterSpacing: '2px' }}>
             // no habits yet — add some below
           </div>
         )}
@@ -159,10 +159,10 @@ export default function HabitTracker({ weekKey }: Props) {
             const count = days.filter(d => isLogged(h.id, d.date)).length;
             const pct = Math.round((count / h.goal) * 100);
             return (
-              <div key={h.id} style={{ background: 'rgb(12,6,1)', border: `1px solid ${h.borderColor || 'rgba(255,152,32,0.25)'}`, padding: '10px' }}>
-                <div style={{ fontSize: '11px', color: '#ffb830', letterSpacing: '1px', marginBottom: '4px' }}>{h.icon} {h.label}</div>
-                <div style={{ fontSize: '10px', color: 'rgba(255,184,48,0.5)', marginBottom: '6px' }}>{count}/{h.goal} days</div>
-                <div style={{ height: '3px', background: 'rgba(255,152,32,0.15)', position: 'relative' }}>
+              <div key={h.id} style={{ background: '#dce4e9', border: `1px solid ${h.borderColor || 'rgba(26,38,53,0.15)'}`, padding: '10px' }}>
+                <div style={{ fontSize: '11px', color: '#1a2635', letterSpacing: '1px', marginBottom: '4px' }}>{h.icon} {h.label}</div>
+                <div style={{ fontSize: '10px', color: 'rgba(26,38,53,0.45)', marginBottom: '6px' }}>{count}/{h.goal} days</div>
+                <div style={{ height: '3px', background: 'rgba(26,38,53,0.12)', position: 'relative' }}>
                   <div style={{ height: '100%', width: `${Math.min(pct, 100)}%`, background: h.color }} />
                 </div>
               </div>

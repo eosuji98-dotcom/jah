@@ -39,21 +39,21 @@ function WeekPageInner() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
         <button
           onClick={() => nav(-1)}
-          style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.6)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
-          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.6)')}
-          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.25)')}
+          style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.6)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
+          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.5)')}
+          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.2)')}
         >
           ← PREV
         </button>
         <div style={{ flex: 1, textAlign: 'center' }}>
-          <span style={{ fontSize: '14px', color: '#ffb830', letterSpacing: '2px' }}>{weekRange}, {year}</span>
-          <span style={{ marginLeft: '12px', fontSize: '11px', color: 'rgba(255,184,48,0.4)', letterSpacing: '1px' }}>{weekKey}</span>
+          <span style={{ fontSize: '14px', color: '#1a2635', letterSpacing: '2px' }}>{weekRange}, {year}</span>
+          <span style={{ marginLeft: '12px', fontSize: '11px', color: 'rgba(26,38,53,0.4)', letterSpacing: '1px' }}>{weekKey}</span>
         </div>
         <button
           onClick={() => nav(1)}
-          style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.6)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
-          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.6)')}
-          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.25)')}
+          style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.6)', padding: '6px 12px', fontSize: '11px', letterSpacing: '2px' }}
+          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.5)')}
+          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.2)')}
         >
           NEXT →
         </button>
@@ -73,12 +73,12 @@ function WeekPageInner() {
           <Reflections weekKey={weekKey} />
           <CurrentlyReading />
           {events.length > 0 && (
-            <div className="scanline" style={{ background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px' }}>
-              <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '10px' }}>// TODAY</div>
+            <div className="scanline" style={{ background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px' }}>
+              <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '10px' }}>// TODAY</div>
               {events.map(ev => (
-                <div key={ev.id} style={{ display: 'flex', gap: '12px', padding: '4px 0', borderBottom: '1px solid rgba(255,152,32,0.1)' }}>
-                  <span style={{ fontSize: '11px', color: 'rgba(255,184,48,0.5)', minWidth: '80px' }}>{ev.startTime || '--:--'}</span>
-                  <span style={{ fontSize: '12px', color: '#ffb830' }}>{ev.title}</span>
+                <div key={ev.id} style={{ display: 'flex', gap: '12px', padding: '4px 0', borderBottom: '1px solid rgba(26,38,53,0.08)' }}>
+                  <span style={{ fontSize: '11px', color: 'rgba(26,38,53,0.45)', minWidth: '80px' }}>{ev.startTime || '--:--'}</span>
+                  <span style={{ fontSize: '12px', color: '#1a2635' }}>{ev.title}</span>
                 </div>
               ))}
             </div>
@@ -91,7 +91,7 @@ function WeekPageInner() {
 
 export default function WeekPage() {
   return (
-    <Suspense fallback={<div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>// LOADING...</div>}>
+    <Suspense fallback={<div style={{ color: 'rgba(26,38,53,0.4)', letterSpacing: '2px' }}>// LOADING...</div>}>
       <WeekPageInner />
     </Suspense>
   );

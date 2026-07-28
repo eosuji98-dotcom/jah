@@ -6,8 +6,8 @@ import { Habit } from '@/types';
 interface Props { onClose: () => void; onSaved: () => void; }
 
 const defaultForm = {
-  label: '', sublabel: '', icon: '⭐', color: '#ffb830',
-  bg: 'rgba(255,184,48,0.1)', borderColor: 'rgba(255,184,48,0.3)',
+  label: '', sublabel: '', icon: '⭐', color: '#1d4ed8',
+  bg: 'rgba(29,78,216,0.1)', borderColor: 'rgba(29,78,216,0.3)',
   goal: 7, section: 'daily',
 };
 
@@ -72,11 +72,11 @@ export default function ManageHabitsModal({ onClose, onSaved }: Props) {
   }
 
   const inputStyle = { padding: '4px 8px', fontSize: '11px', width: '100%' };
-  const labelStyle = { fontSize: '9px', color: 'rgba(255,184,48,0.4)', letterSpacing: '1px', marginBottom: '2px', marginTop: '6px', display: 'block' };
+  const labelStyle = { fontSize: '9px', color: 'rgba(26,38,53,0.4)', letterSpacing: '1px', marginBottom: '2px', marginTop: '6px', display: 'block' };
 
   return (
     <div style={{
-      position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)', zIndex: 200,
+      position: 'fixed', inset: 0, background: 'rgba(26,38,53,0.5)', zIndex: 200,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
     }}
       onClick={onClose}
@@ -84,24 +84,24 @@ export default function ManageHabitsModal({ onClose, onSaved }: Props) {
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.4)',
+          background: '#dce4e9', border: '1px solid rgba(26,38,53,0.25)',
           padding: '24px', width: '90%', maxWidth: '700px', maxHeight: '85vh',
           overflowY: 'auto',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <div style={{ letterSpacing: '3px', fontSize: '13px', color: '#ffb830' }}>// MANAGE HABITS</div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,184,48,0.5)', fontSize: '18px' }}>×</button>
+          <div style={{ letterSpacing: '3px', fontSize: '13px', color: '#1a2635' }}>// MANAGE HABITS</div>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.45)', fontSize: '18px' }}>×</button>
         </div>
 
         {loading ? (
-          <div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>// LOADING...</div>
+          <div style={{ color: 'rgba(26,38,53,0.35)', letterSpacing: '2px' }}>// LOADING...</div>
         ) : (
           <>
             {/* Existing habits */}
             <div style={{ marginBottom: '24px' }}>
               {habits.map((h, idx) => (
-                <div key={h.id} style={{ border: '1px solid rgba(255,152,32,0.2)', padding: '10px', marginBottom: '8px' }}>
+                <div key={h.id} style={{ border: '1px solid rgba(26,38,53,0.15)', padding: '10px', marginBottom: '8px' }}>
                   {editingId === h.id ? (
                     <div>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -134,23 +134,23 @@ export default function ManageHabitsModal({ onClose, onSaved }: Props) {
                         </div>
                       </div>
                       <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                        <button onClick={() => saveEdit(h.id)} style={{ background: 'rgba(255,184,48,0.1)', border: '1px solid rgba(255,152,32,0.4)', color: '#ffb830', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px' }}>SAVE</button>
-                        <button onClick={() => setEditingId(null)} style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.2)', color: 'rgba(255,184,48,0.5)', padding: '4px 12px', fontSize: '11px' }}>CANCEL</button>
+                        <button onClick={() => saveEdit(h.id)} style={{ background: 'rgba(29,78,216,0.1)', border: '1px solid rgba(29,78,216,0.3)', color: '#1d4ed8', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px' }}>SAVE</button>
+                        <button onClick={() => setEditingId(null)} style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.15)', color: 'rgba(26,38,53,0.45)', padding: '4px 12px', fontSize: '11px' }}>CANCEL</button>
                       </div>
                     </div>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <span style={{ fontSize: '18px' }}>{h.icon}</span>
                       <div style={{ flex: 1 }}>
-                        <span style={{ fontSize: '12px', color: '#ffb830', letterSpacing: '1px' }}>{h.label}</span>
-                        <span style={{ marginLeft: '8px', fontSize: '9px', color: 'rgba(255,184,48,0.4)', border: '1px solid rgba(255,152,32,0.2)', padding: '1px 4px' }}>{h.section}</span>
-                        <span style={{ marginLeft: '8px', fontSize: '10px', color: 'rgba(255,184,48,0.4)' }}>goal: {h.goal}/wk</span>
+                        <span style={{ fontSize: '12px', color: '#1a2635', letterSpacing: '1px' }}>{h.label}</span>
+                        <span style={{ marginLeft: '8px', fontSize: '9px', color: 'rgba(26,38,53,0.4)', border: '1px solid rgba(26,38,53,0.15)', padding: '1px 4px' }}>{h.section}</span>
+                        <span style={{ marginLeft: '8px', fontSize: '10px', color: 'rgba(26,38,53,0.4)' }}>goal: {h.goal}/wk</span>
                       </div>
                       <div style={{ display: 'flex', gap: '4px' }}>
-                        <button onClick={() => move(h.id, -1)} disabled={idx === 0} style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.2)', color: 'rgba(255,184,48,0.5)', padding: '2px 6px', fontSize: '10px', opacity: idx === 0 ? 0.3 : 1 }}>↑</button>
-                        <button onClick={() => move(h.id, 1)} disabled={idx === habits.length - 1} style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.2)', color: 'rgba(255,184,48,0.5)', padding: '2px 6px', fontSize: '10px', opacity: idx === habits.length - 1 ? 0.3 : 1 }}>↓</button>
-                        <button onClick={() => { setEditingId(h.id); setEditForm({ label: h.label, sublabel: h.sublabel || '', icon: h.icon, color: h.color, bg: h.bg, borderColor: h.borderColor, goal: h.goal, section: h.section }); }} style={{ background: 'transparent', border: '1px solid rgba(255,152,32,0.2)', color: 'rgba(255,184,48,0.5)', padding: '2px 8px', fontSize: '10px' }}>EDIT</button>
-                        <button onClick={() => deleteHabit(h.id)} style={{ background: 'transparent', border: '1px solid rgba(255,100,68,0.3)', color: '#ff6644', padding: '2px 8px', fontSize: '10px' }}>DEL</button>
+                        <button onClick={() => move(h.id, -1)} disabled={idx === 0} style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.15)', color: 'rgba(26,38,53,0.45)', padding: '2px 6px', fontSize: '10px', opacity: idx === 0 ? 0.3 : 1 }}>↑</button>
+                        <button onClick={() => move(h.id, 1)} disabled={idx === habits.length - 1} style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.15)', color: 'rgba(26,38,53,0.45)', padding: '2px 6px', fontSize: '10px', opacity: idx === habits.length - 1 ? 0.3 : 1 }}>↓</button>
+                        <button onClick={() => { setEditingId(h.id); setEditForm({ label: h.label, sublabel: h.sublabel || '', icon: h.icon, color: h.color, bg: h.bg, borderColor: h.borderColor, goal: h.goal, section: h.section }); }} style={{ background: 'transparent', border: '1px solid rgba(26,38,53,0.15)', color: 'rgba(26,38,53,0.45)', padding: '2px 8px', fontSize: '10px' }}>EDIT</button>
+                        <button onClick={() => deleteHabit(h.id)} style={{ background: 'transparent', border: '1px solid rgba(185,28,28,0.3)', color: '#b91c1c', padding: '2px 8px', fontSize: '10px' }}>DEL</button>
                       </div>
                     </div>
                   )}
@@ -159,8 +159,8 @@ export default function ManageHabitsModal({ onClose, onSaved }: Props) {
             </div>
 
             {/* Add new habit */}
-            <div style={{ borderTop: '1px solid rgba(255,152,32,0.2)', paddingTop: '16px' }}>
-              <div style={{ letterSpacing: '2px', fontSize: '10px', color: 'rgba(255,184,48,0.5)', marginBottom: '12px' }}>ADD NEW HABIT</div>
+            <div style={{ borderTop: '1px solid rgba(26,38,53,0.15)', paddingTop: '16px' }}>
+              <div style={{ letterSpacing: '2px', fontSize: '10px', color: 'rgba(26,38,53,0.45)', marginBottom: '12px' }}>ADD NEW HABIT</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <div>
                   <label style={labelStyle}>LABEL *</label>
@@ -200,7 +200,7 @@ export default function ManageHabitsModal({ onClose, onSaved }: Props) {
               </div>
               <button
                 onClick={addHabit}
-                style={{ marginTop: '12px', background: 'rgba(255,184,48,0.1)', border: '1px solid rgba(255,152,32,0.4)', color: '#ffb830', padding: '8px 20px', fontSize: '11px', letterSpacing: '2px' }}
+                style={{ marginTop: '12px', background: 'rgba(29,78,216,0.1)', border: '1px solid rgba(29,78,216,0.3)', color: '#1d4ed8', padding: '8px 20px', fontSize: '11px', letterSpacing: '2px' }}
               >
                 + ADD HABIT
               </button>

@@ -38,11 +38,11 @@ export default function WeeklyFocus({ weekKey }: Props) {
   }
 
   return (
-    <div className="scanline" style={{ background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px' }}>
-      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '12px' }}>// WEEKLY FOCUS</div>
+    <div className="scanline" style={{ background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px' }}>
+      <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '12px' }}>// WEEKLY FOCUS</div>
 
       {loading ? (
-        <div style={{ color: 'rgba(255,184,48,0.4)', fontSize: '12px', letterSpacing: '2px' }}>// LOADING...</div>
+        <div style={{ color: 'rgba(26,38,53,0.35)', fontSize: '12px', letterSpacing: '2px' }}>// LOADING...</div>
       ) : (
         <>
           <input
@@ -53,7 +53,7 @@ export default function WeeklyFocus({ weekKey }: Props) {
             style={{ width: '100%', padding: '10px', fontSize: '16px', letterSpacing: '1px', marginBottom: '16px' }}
           />
 
-          <div style={{ letterSpacing: '2px', fontSize: '10px', color: 'rgba(255,184,48,0.5)', marginBottom: '8px' }}>GOALS</div>
+          <div style={{ letterSpacing: '2px', fontSize: '10px', color: 'rgba(26,38,53,0.45)', marginBottom: '8px' }}>GOALS</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' }}>
             {goals.map((g, i) => (
               <input
@@ -72,14 +72,14 @@ export default function WeeklyFocus({ weekKey }: Props) {
               onClick={addGoal}
               style={{
                 background: 'transparent',
-                border: '1px solid rgba(255,152,32,0.25)',
-                color: 'rgba(255,184,48,0.5)',
+                border: '1px solid rgba(26,38,53,0.2)',
+                color: 'rgba(26,38,53,0.5)',
                 padding: '4px 12px',
                 fontSize: '11px',
                 letterSpacing: '1px',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.6)')}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255,152,32,0.25)')}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.5)')}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(26,38,53,0.2)')}
             >
               + ADD GOAL
             </button>

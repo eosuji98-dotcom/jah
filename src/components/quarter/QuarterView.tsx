@@ -94,10 +94,10 @@ export default function QuarterView({ quarterKey }: Props) {
     await fetch(`/api/parking-lot?id=${id}`, { method: 'DELETE' });
   }
 
-  const cardStyle = { background: 'rgb(12,6,1)', border: '1px solid rgba(255,152,32,0.25)', padding: '16px', marginBottom: '16px' };
-  const btnStyle = { background: 'transparent', border: '1px solid rgba(255,152,32,0.25)', color: 'rgba(255,184,48,0.6)', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px', cursor: 'pointer' };
+  const cardStyle = { background: '#dce4e9', border: '1px solid rgba(26,38,53,0.15)', padding: '16px', marginBottom: '16px' };
+  const btnStyle = { background: 'transparent', border: '1px solid rgba(26,38,53,0.2)', color: 'rgba(26,38,53,0.55)', padding: '4px 12px', fontSize: '11px', letterSpacing: '1px', cursor: 'pointer' };
 
-  if (loading) return <div style={{ color: 'rgba(255,184,48,0.4)', letterSpacing: '2px', padding: '16px' }}>// LOADING...</div>;
+  if (loading) return <div style={{ color: 'rgba(26,38,53,0.35)', letterSpacing: '2px', padding: '16px' }}>// LOADING...</div>;
 
   // Parse quarter dates
   const [year, qNum] = quarterKey.split('-Q');
@@ -111,8 +111,8 @@ export default function QuarterView({ quarterKey }: Props) {
     <div>
       {/* Header */}
       <div style={{ ...cardStyle, textAlign: 'center' }}>
-        <div style={{ fontSize: '28px', color: '#ffb830', letterSpacing: '4px', marginBottom: '4px' }}>Q{q} {year}</div>
-        <div style={{ fontSize: '12px', color: 'rgba(255,184,48,0.4)', letterSpacing: '2px' }}>{dateRange}</div>
+        <div style={{ fontSize: '28px', color: '#1a2635', letterSpacing: '4px', marginBottom: '4px' }}>Q{q} {year}</div>
+        <div style={{ fontSize: '12px', color: 'rgba(26,38,53,0.4)', letterSpacing: '2px' }}>{dateRange}</div>
       </div>
 
       {/* Gym Chart */}
@@ -127,36 +127,36 @@ export default function QuarterView({ quarterKey }: Props) {
 
       {/* Quarterly Goals */}
       <div style={cardStyle} className="scanline">
-        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '16px' }}>// QUARTERLY GOALS</div>
+        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '16px' }}>// QUARTERLY GOALS</div>
         {CATEGORIES.map(cat => {
           const catGoals = goals.filter(g => g.category === cat);
           const completed = catGoals.filter(g => g.completed).length;
           const isCollapsed = collapsed[cat];
           return (
-            <div key={cat} style={{ marginBottom: '16px', border: '1px solid rgba(255,152,32,0.15)', padding: '12px' }}>
+            <div key={cat} style={{ marginBottom: '16px', border: '1px solid rgba(26,38,53,0.12)', padding: '12px' }}>
               <div
                 onClick={() => setCollapsed(prev => ({ ...prev, [cat]: !prev[cat] }))}
                 style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', marginBottom: isCollapsed ? 0 : '10px' }}
               >
-                <div style={{ fontSize: '11px', color: '#ffb830', letterSpacing: '2px' }}>{cat.toUpperCase()}</div>
+                <div style={{ fontSize: '11px', color: '#1a2635', letterSpacing: '2px' }}>{cat.toUpperCase()}</div>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', color: 'rgba(255,184,48,0.4)' }}>{completed}/{catGoals.length}</span>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,184,48,0.4)' }}>{isCollapsed ? '▼' : '▲'}</span>
+                  <span style={{ fontSize: '10px', color: 'rgba(26,38,53,0.4)' }}>{completed}/{catGoals.length}</span>
+                  <span style={{ fontSize: '12px', color: 'rgba(26,38,53,0.4)' }}>{isCollapsed ? '▼' : '▲'}</span>
                 </div>
               </div>
 
               {!isCollapsed && (
                 <>
                   {catGoals.map(g => (
-                    <div key={g.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0', borderBottom: '1px solid rgba(255,152,32,0.08)' }}>
+                    <div key={g.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0', borderBottom: '1px solid rgba(26,38,53,0.06)' }}>
                       <div
                         onClick={() => toggleGoal(g.id, !g.completed)}
-                        style={{ width: '12px', height: '12px', border: g.completed ? '1px solid #88ff88' : '1px solid rgba(255,152,32,0.4)', background: g.completed ? '#88ff88' : 'transparent', cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', color: '#000' }}
+                        style={{ width: '12px', height: '12px', border: g.completed ? '1px solid #15803d' : '1px solid rgba(26,38,53,0.35)', background: g.completed ? '#15803d' : 'transparent', cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', color: '#fff' }}
                       >
                         {g.completed ? '✓' : ''}
                       </div>
-                      <span style={{ flex: 1, fontSize: '12px', color: g.completed ? 'rgba(255,184,48,0.3)' : '#ffb830', textDecoration: g.completed ? 'line-through' : 'none' }}>{g.text}</span>
-                      <button onClick={() => deleteGoal(g.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,152,32,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
+                      <span style={{ flex: 1, fontSize: '12px', color: g.completed ? 'rgba(26,38,53,0.3)' : '#1a2635', textDecoration: g.completed ? 'line-through' : 'none' }}>{g.text}</span>
+                      <button onClick={() => deleteGoal(g.id)} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
                     </div>
                   ))}
                   <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
@@ -178,12 +178,12 @@ export default function QuarterView({ quarterKey }: Props) {
 
       {/* Achievements */}
       <div style={cardStyle} className="scanline">
-        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '12px' }}>// WINS THIS QUARTER</div>
+        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '12px' }}>// WINS THIS QUARTER</div>
         {achievements.map(a => (
-          <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid rgba(255,152,32,0.08)' }}>
-            <span style={{ color: '#ffcc44', fontSize: '12px' }}>★</span>
-            <span style={{ flex: 1, fontSize: '12px', color: '#ffb830' }}>{a.text}</span>
-            <button onClick={() => deleteWin(a.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,152,32,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
+          <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid rgba(26,38,53,0.06)' }}>
+            <span style={{ color: '#1d4ed8', fontSize: '12px' }}>★</span>
+            <span style={{ flex: 1, fontSize: '12px', color: '#1a2635' }}>{a.text}</span>
+            <button onClick={() => deleteWin(a.id)} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
           </div>
         ))}
         <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
@@ -200,13 +200,13 @@ export default function QuarterView({ quarterKey }: Props) {
 
       {/* Parking Lot */}
       <div style={cardStyle} className="scanline">
-        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(255,184,48,0.6)', marginBottom: '4px' }}>// PARKING LOT</div>
-        <div style={{ fontSize: '10px', color: 'rgba(255,184,48,0.3)', marginBottom: '12px', letterSpacing: '1px' }}>ideas to revisit</div>
+        <div style={{ letterSpacing: '3px', fontSize: '11px', color: 'rgba(26,38,53,0.5)', marginBottom: '4px' }}>// PARKING LOT</div>
+        <div style={{ fontSize: '10px', color: 'rgba(26,38,53,0.3)', marginBottom: '12px', letterSpacing: '1px' }}>ideas to revisit</div>
         {parking.map(p => (
-          <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid rgba(255,152,32,0.08)' }}>
-            <span style={{ color: 'rgba(255,184,48,0.4)', fontSize: '12px' }}>→</span>
-            <span style={{ flex: 1, fontSize: '12px', color: '#ffb830' }}>{p.text}</span>
-            <button onClick={() => deleteParking(p.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,152,32,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
+          <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid rgba(26,38,53,0.06)' }}>
+            <span style={{ color: 'rgba(26,38,53,0.4)', fontSize: '12px' }}>→</span>
+            <span style={{ flex: 1, fontSize: '12px', color: '#1a2635' }}>{p.text}</span>
+            <button onClick={() => deleteParking(p.id)} style={{ background: 'none', border: 'none', color: 'rgba(26,38,53,0.3)', fontSize: '13px', cursor: 'pointer' }}>×</button>
           </div>
         ))}
         <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>

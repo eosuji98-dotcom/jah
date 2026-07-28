@@ -9,18 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        amber: {
-          DEFAULT: '#ffb830',
-          accent: '#ff9820',
-          bright: '#ffcc44',
-          dim: 'rgba(255,184,48,0.5)',
-          border: 'rgba(255,152,32,0.25)',
-          subtle: 'rgba(255,152,32,0.08)',
+        brand: {
+          DEFAULT: '#1a2635',
+          secondary: 'rgba(26,38,53,0.55)',
+          dim: 'rgba(26,38,53,0.35)',
+          border: 'rgba(26,38,53,0.15)',
+          'border-hover': 'rgba(26,38,53,0.4)',
+        },
+        accent: {
+          DEFAULT: '#1d4ed8',
+          hover: '#1e40af',
+          warm: '#c45c00',
         },
         bg: {
-          DEFAULT: '#000000',
-          card: 'rgb(12,6,1)',
-          warm: 'rgb(4,2,0)',
+          DEFAULT: '#C9D4DA',
+          card: '#dce4e9',
+          dark: '#bcc8cf',
         },
       },
       fontFamily: {
